@@ -7,6 +7,22 @@ Go 团队给出一种在 `.go` 源码中书写文档的方法.
 2. 行尾注释被原样提取到文档
 3. 其它被文档忽略.
 
+```go
+package demo
+
+// 这句注释不会被提取到文档
+
+// 这是 MyFunc 的注释文档
+func MyFunc() {
+    // 函数主体代码不会被提取
+}
+
+type MyType struct {
+    // 此行注释属于 Name 的注释, 当然被提取
+    Name string // 导出定义的尾注释被原样提取
+}
+```
+
 # 工具
 
 Go 团队提供了一些 package 对文档进行支持.
@@ -17,10 +33,10 @@ Go 团队提供了一些 package 对文档进行支持.
 
 # 渲染
 
-基本规则没有约定渲染后的样子,  上述 工具的行为成为事实上的标准. 这里列举一些已知规则:
+基本规则没有约定渲染后的样子,  上述工具的行为成为事实上的标准. 这里列举一些已知规则:
 
-1.  按 `.go` 文件名排序后的顺序提取注释文档.
-2.  所有 `package name` 语句的注释会被提前合并到文档前部.
+1. 按 `.go` 文件名排序后的顺序提取注释文档.
+2. 所有 `package name` 语句的注释会被提前合并到文档前部.
 3. 块声明在文档中仍呈现块状.
 4. 注释中的空行, 缩进和首字母大写影响渲染结果
 
@@ -109,6 +125,12 @@ func (f HandlerFunc) ServeHTTP(w http.ResponseWriter,
 }
 ```
 
+## Synopsis
+
+[Synopsis][] 方法返回一段文本的第一句话, 这就是概要(或者叫简介).
+如果文本以 [IllegalPrefixes][] 中的字符串开头, 返回 `""`.
+这对文档生成非常有用, 也需要写文档时注意 [IllegalPrefixes][] 中的字符串有特殊含义.
+[go][] 中的一句话包简介就是这么来的.
 
 [go/doc]: http://golang.org/pkg/go/doc
 [tools/godoc]: http://godoc.org/golang.org/x/tools/godoc
@@ -116,3 +138,6 @@ func (f HandlerFunc) ServeHTTP(w http.ResponseWriter,
 [Note]: http://godoc.org/go/doc#Note
 [ToHTML]: http://godoc.org/go/doc#ToHTML
 [ToText]: http://godoc.org/go/doc#ToHTML
+[Synopsis]: http://godoc.org/go/doc#Synopsis
+[IllegalPrefixes]: http://godoc.org/go/doc#pkg-variables
+[go]: http://godoc.org/go
