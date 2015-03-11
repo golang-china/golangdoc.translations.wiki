@@ -155,10 +155,10 @@ func (f HandlerFunc) ServeHTTP(w http.ResponseWriter,
 
 ## Note
 
-Note 在注释中的某行以形如 "MARKER(uid): note body" 的格式出现.
+[Note][] 在注释中的某行以形如 "MARKER(uid): note body" 的格式出现.
 其中 `MARKER` 是纯大写字母组成的字符串, `MARKER` 其实是 coder 自定义的, 其含义和如何使用是文档工具负责的.
 `uid` 至少为一个字符. `note body` 可以分多行, 只要每行加缩进就行, 空行或者无缩进表示结束.
-[doc][] 工具支持提取所有的 Note 到 Package.Notes, 但未申明如何使用.
+[go/doc][] 工具支持提取所有的 Note 到 Package.Notes, 但未申明如何使用.
 常见的 'MARKER` 有: "Note", "TODO", "BUG", "TIP".
 
 ## Synopsis
@@ -178,3 +178,4 @@ Note 在注释中的某行以形如 "MARKER(uid): note body" 的格式出现.
 [IllegalPrefixes]: http://godoc.org/go/doc#pkg-variables
 [go]: http://godoc.org/go
 [CommentGroup]: http://golang.org/pkg/go/ast/#CommentGroup
+[Note]: http://godoc.org/go/doc#Note
