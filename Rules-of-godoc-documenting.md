@@ -73,6 +73,33 @@ Go 团队提供了一些 package 对文档进行支持.
 */
 ```
 
+## 注释组
+
+首先注释组 [CommentGroup][] 是 Go AST 中的概念, 只的是连续的注释(块)会合并为一个注释组.
+该注释组的全部注释代表某 Go 实体定义的注释.
+
+```go
+/*
+MyFunc 第一段注释.
+*/
+// MyFunc 第二段注释.
+func MyFunc(){}
+```
+
+*注意和第一段之间没有空行也没有其它 Go 实体定义.*
+
+这是两段注释, 会合并为一个注释组, 合并的注释作为 `MyFunc` 的注释.
+下面写法有相同的渲染效果.
+
+```go
+// MyFunc 第一段注释.
+//
+// MyFunc 第二段注释.
+func MyFunc(){}
+```
+
+不同的是第二种注释写法在 AST 就是一个注释对象, 而不是注释组.
+
 ## 缩进
 
 缩进是指段落行首有空格或者 `\t`.
@@ -89,6 +116,7 @@ Go 团队提供了一些 package 对文档进行支持.
 ```
 
 上面的写法整理后和下面写法是一样效果
+
 ```
 // 单行的前缩进会被剔除, 因为单行也就是首行.
 
@@ -125,6 +153,14 @@ func (f HandlerFunc) ServeHTTP(w http.ResponseWriter,
 }
 ```
 
+## Note
+
+Note 在注释中的某行以形如 "MARKER(uid): note body" 的格式出现.
+其中 `MARKER` 是纯大写字母组成的字符串, `MARKER` 其实是 coder 自定义的, 其含义和如何使用是文档工具负责的.
+`uid` 至少为一个字符. `note body` 可以分多行, 只要每行加缩进就行, 空行或者无缩进表示结束.
+[doc][] 工具支持提取所有的 Note 到 Package.Notes, 但未申明如何使用.
+常见的 'MARKER` 有: "Note", "TODO", "BUG", "TIP".
+
 ## Synopsis
 
 [Synopsis][] 方法返回一段文本的第一句话, 这就是概要(或者叫简介).
@@ -141,3 +177,4 @@ func (f HandlerFunc) ServeHTTP(w http.ResponseWriter,
 [Synopsis]: http://godoc.org/go/doc#Synopsis
 [IllegalPrefixes]: http://godoc.org/go/doc#pkg-variables
 [go]: http://godoc.org/go
+[CommentGroup]: http://golang.org/pkg/go/ast/#CommentGroup
