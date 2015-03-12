@@ -99,6 +99,7 @@ func MyFunc(){}
 ```
 
 不同的是第二种注释写法在 AST 就是一个注释对象, 而不是注释组.
+查看 [play CommentGroup][], 源码第 23-33 行对应输出的第 15-55 行.
 
 ## 缩进
 
@@ -179,3 +180,4 @@ func (f HandlerFunc) ServeHTTP(w http.ResponseWriter,
 [go]: http://godoc.org/go
 [CommentGroup]: http://golang.org/pkg/go/ast/#CommentGroup
 [Note]: http://godoc.org/go/doc#Note
+[play CommentGroup]: https://play.golang.org/p/SSi9kQyZRz
